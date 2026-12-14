@@ -102,6 +102,10 @@ class Manager:
         Returns:
         -------
             Apartment | None: Apartment object or None if not found.
+
+        Example:
+        -------
+            >>> apt = manager.get_apartment("A1")
         """
         return self.apartments.get(apartment_key, None)
 
@@ -119,6 +123,10 @@ class Manager:
         Returns:
         -------
             float | None: Total cost in PLN, or None if apartment does not exist.
+
+        Example:
+        -------
+            >>> costs = manager.get_apartment_costs("A1", year=2023, month=5)
         """
         if month is not None and (month < 1 or month > 12):
             raise ValueError("Month must be between 1 and 12")
@@ -148,6 +156,10 @@ class Manager:
         Returns:
         -------
             ApartmentSettlement | None: Settlement object or None if apartment does not exist.
+
+        Example:
+        -------
+            >>> settlement = manager.get_settlement("A1", year=2023, month=5)
         """
         if month < 1 or month > 12:
             raise ValueError("Month must be between 1 and 12")
